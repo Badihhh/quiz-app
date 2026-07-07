@@ -1,0 +1,20 @@
+<%- include('_header') %>
+<div class="card">
+<h1>Laporan Nilai</h1>
+<% if (rows.length) { %>
+<table>
+<tr><th>Materi</th><th>Skor</th><th>Benar</th><th>Salah</th><th>Waktu</th><th>Tanggal</th></tr>
+<% rows.forEach(r => { %>
+<tr>
+  <td><%= (r.materi && r.materi.title) || '(materi dihapus)' %></td>
+  <td><%= r.score %></td>
+  <td><%= r.correct %>/<%= r.total %></td>
+  <td><%= r.wrong %></td>
+  <td><%= Math.floor(r.durationSec/60) %>m <%= r.durationSec%60 %>s</td>
+  <td><%= new Date(r.takenAt).toLocaleString() %></td>
+</tr>
+<% }) %>
+</table>
+<% } else { %><p>Belum ada nilai tercatat.</p><% } %>
+</div>
+<%- include('_footer') %>

@@ -1,0 +1,25 @@
+<%- include('_header') %>
+<h1>Materi &amp; Soal</h1>
+<div class="card">
+<h2>Upload / Input Materi Baru</h2>
+<form method="POST" action="/materi" enctype="multipart/form-data">
+  <input type="text" name="title" placeholder="Judul materi" required>
+  <label>Upload file PDF/TXT (opsional)</label><br>
+  <input type="file" name="file" accept=".pdf,.txt"><br><br>
+  <label>Atau tempel teks materi:</label>
+  <textarea name="text" placeholder="Tempel teks materi di sini..."></textarea>
+  <button type="submit">Buat 100 Soal</button>
+</form>
+</div>
+<h2>Materi Tersedia</h2>
+<% if (materis.length) { %>
+  <% materis.forEach(m => { %>
+  <div class="card row">
+    <div><strong><%= m.title %></strong> · <%= (m.questions||[]).length %> soal</div>
+    <div><a class="btn" href="/materi/<%= m._id %>">Lihat & Kerjakan</a></div>
+  </div>
+  <% }) %>
+<% } else { %>
+  <p>Belum ada materi. Upload materi di atas untuk mulai.</p>
+<% } %>
+<%- include('_footer') %>

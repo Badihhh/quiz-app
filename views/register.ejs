@@ -1,0 +1,13 @@
+<%- include('_header') %>
+<div class="card">
+<h1>Daftar</h1>
+<% if (error) { %><div class="err"><%= error %></div><% } %>
+<form method="POST" action="/register">
+  <input type="text" name="name" placeholder="Nama" required>
+  <input type="email" name="email" placeholder="Email" required>
+  <input type="password" name="password" placeholder="Password" required>
+  <button type="submit">Daftar</button>
+</form>
+<p>Sudah punya akun? <a href="/login">Login</a></p>
+</div>
+<%- include('_footer') %>

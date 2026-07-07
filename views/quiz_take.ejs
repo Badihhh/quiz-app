@@ -1,0 +1,31 @@
+<%- include('_header') %>
+<div class="card">
+<div class="row">
+<h1>Kuis: <%= quiz.title %></h1>
+<div>Sisa waktu: <span id="timer" class="timer"><%= remaining %>s</span></div>
+</div>
+<form method="POST" action="/quiz/submit" id="f">
+<% quiz.questions.forEach((q, i) => { %>
+  <div class="q">
+    <p><strong><%= i+1 %>.</strong> <%= q.question %></p>
+    <% q.options.forEach((o, j) => { %>
+      <label class="opt">
+        <input type="radio" name="answers[<%= i %>]" value="<%= j %>"> <%= ['A','B','C','D'][j] %>. <%= o %>
+      </label>
+    <% }) %>
+  </div>
+<% }) %>
+<button type="submit">Kumpulkan</button>
+</form>
+</div>
+<script>
+let t = <%= remaining %>;
+const el = document.getElementById('timer');
+const f = document.getElementById('f');
+const iv = setInterval(() => {
+  t--;
+  if (t <= 0) { clearInterval(iv); el.textContent = '0s'; f.submit(); }
+  else el.textContent = t + 's';
+}, 1000);
+</script>
+<%- include('_footer') %>

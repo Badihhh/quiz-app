@@ -1,0 +1,29 @@
+<%- include('_header') %>
+<div class="card">
+<h1>Hasil: <%= title %></h1>
+<p>Skor: <strong style="font-size:22px"><%= score %></strong></p>
+<p>Benar: <%= correct %> / <%= total %> · Salah: <%= wrong %> · Waktu: <%= Math.floor(durationSec/60) %>m <%= durationSec%60 %>s</p>
+<p>(Aturan: +10 benar, -5 salah)</p>
+<a class="btn" href="/materi">Materi lain</a>
+<a class="btn" href="/report" style="background:#64748b">Lihat laporan</a>
+</div>
+<div class="card">
+<h3>Review Jawaban</h3>
+<% review.forEach((q, i) => { %>
+<div class="q">
+  <p><strong><%= i+1 %>.</strong> <%= q.question %></p>
+  <ul style="list-style:none;padding:0">
+  <% q.options.forEach((o, j) => {
+       let cls = '';
+       if (j === q.answerIndex) cls = 'correct';
+       else if (j === q.userAnswer) cls = 'wrong';
+  %>
+    <li class="<%= cls %>"><%= ['A','B','C','D'][j] %>. <%= o %>
+      <% if (j === q.answerIndex) { %><strong>✓ kunci</strong><% } %>
+      <% if (j === q.userAnswer && j !== q.answerIndex) { %>(jawabanmu)<% } %>
+    </li>
+  <% }) %></ul>
+</div>
+<% }) %>
+</div>
+<%- include('_footer') %>

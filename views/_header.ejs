@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz App</title>
+<link rel="stylesheet" href="/style.css">
+</head><body><div class="wrap">
+<% if (typeof user !== 'undefined' && user) { %>
+<div class="nv">
+  <a href="/materi">Materi</a>
+  <a href="/report">Laporan Nilai</a>
+  <span style="margin-left:auto">Hai, <%= user.name %> · <a href="/logout">Logout</a></span>
+</div>
+<% } %>

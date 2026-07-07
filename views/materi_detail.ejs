@@ -1,0 +1,22 @@
+<%- include('_header') %>
+<h1><%= materi.title %></h1>
+<div class="card">
+<p><strong>Total Soal:</strong> <%= (materi.questions||[]).length %></p>
+<form method="POST" action="/quiz/start/<%= materi._id %>">
+  <button type="submit">Mulai Kuis (10 Soal Acak)</button>
+</form>
+</div>
+<div class="card">
+<h3>Semua Soal (pratinjau)</h3>
+<% if (materi.questions && materi.questions.length) { %>
+  <% materi.questions.forEach((q, i) => { %>
+    <div class="q">
+      <p><strong>Q<%= i+1 %>:</strong> <%= q.question %></p>
+      <ul><% q.options.forEach((o, j) => { %>
+        <li><%= ['A','B','C','D'][j] %>. <%= o %><% if (j===q.answerIndex) { %> <strong>✓</strong><% } %></li>
+      <% }) %></ul>
+    </div>
+  <% }) %>
+<% } %>
+</div>
+<%- include('_footer') %>
